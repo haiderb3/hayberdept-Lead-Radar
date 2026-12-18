@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens (RGB triplets so Tailwind can apply alpha). */
+:root {
+  color-scheme: light;
+  --bg: 244 242 238;       /* studio paper */
+  --panel: 255 255 255;
+  --panel-2: 249 248 245;
+  --line: 227 223 215;
+  --ink: 20 22 26;
+  --muted: 102 106 113;
+  --accent: 200 240 49;    /* hayberdept signal lime */
+  --accent-ink: 11 13 16;
+  /* data-viz roles (single-series bars use ink in light mode for contrast) */
+  --viz-bar: #14161a;
+  --viz-track: #ebe8e1;
+  --type-launch: #257de0;
+  --type-funding: #f47230;
+  --type-hiring: #00b894;
+  --type-rebrand: #f2a600;
+  --type-growth: #ee7fac;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: 9 10 12;           /* obsidian */
+  --panel: 17 19 23;
+  --panel-2: 23 26 31;
+  --line: 38 42 50;
+  --ink: 236 233 226;
+  --muted: 139 145 155;
+  --accent: 200 240 49;
+  --accent-ink: 11 13 16;
+  --viz-bar: #c8f031;
+  --viz-track: #232730;
+  --type-launch: #338ced;
+  --type-funding: #e76624;
+  --type-hiring: #00a888;
+  --type-rebrand: #d28e05;
+  --type-growth: #e24d8b;
+}
+
+html, body { background: rgb(var(--bg)); color: rgb(var(--ink)); }
+body { font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; }
+
+/* Subtle mission-control grid backdrop */
+.grid-backdrop {
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.35) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}
+
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+
+@layer components {
+  .panel { @apply rounded-2xl border border-line bg-panel; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-panel px-3.5 py-1.5 text-sm font-medium text-ink transition hover:border-ink/40 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent; }
+  .btn-accent { @apply btn border-transparent bg-accent text-accentInk hover:brightness-95 hover:border-transparent; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-xs font-medium; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.16em] text-muted; }
+  .input { @apply w-full rounded-xl border border-line bg-panel2 px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sweep, .animate-ping2 { animation: none !important; }
+}
